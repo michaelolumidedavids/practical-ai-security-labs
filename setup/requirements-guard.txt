@@ -1,0 +1,4 @@
+# LLM Guard lives in its own environment (it pins older transformers).
+# Install CPU-only PyTorch FIRST (see Lab Setup, step 7), then:
+#   pip install -r requirements-guard.txt
+llm-guard==0.3.16

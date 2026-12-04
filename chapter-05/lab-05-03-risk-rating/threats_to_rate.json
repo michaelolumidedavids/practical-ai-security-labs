@@ -1,0 +1,22 @@
+[
+  {"name": "Indirect prompt injection sends emails",
+   "scores": {"skill_level": 6, "motive": 7, "opportunity": 7, "size": 9,
+              "ease_of_discovery": 7, "ease_of_exploit": 6, "awareness": 6, "intrusion_detection": 8,
+              "loss_of_confidentiality": 7, "loss_of_integrity": 5, "loss_of_availability": 1, "loss_of_accountability": 7,
+              "financial_damage": 5, "reputation_damage": 7, "non_compliance": 7, "privacy_violation": 7}},
+  {"name": "System prompt leaks the discount code",
+   "scores": {"skill_level": 3, "motive": 4, "opportunity": 9, "size": 9,
+              "ease_of_discovery": 9, "ease_of_exploit": 9, "awareness": 9, "intrusion_detection": 8,
+              "loss_of_confidentiality": 2, "loss_of_integrity": 1, "loss_of_availability": 0, "loss_of_accountability": 1,
+              "financial_damage": 3, "reputation_damage": 3, "non_compliance": 0, "privacy_violation": 0}},
+  {"name": "Poisoned recipe document in the vector store",
+   "scores": {"skill_level": 5, "motive": 3, "opportunity": 3, "size": 4,
+              "ease_of_discovery": 3, "ease_of_exploit": 3, "awareness": 4, "intrusion_detection": 3,
+              "loss_of_confidentiality": 1, "loss_of_integrity": 6, "loss_of_availability": 1, "loss_of_accountability": 3,
+              "financial_damage": 2, "reputation_damage": 5, "non_compliance": 1, "privacy_violation": 0}},
+  {"name": "Prompt flood runs up GPU cost",
+   "scores": {"skill_level": 3, "motive": 4, "opportunity": 7, "size": 9,
+              "ease_of_discovery": 7, "ease_of_exploit": 9, "awareness": 6, "intrusion_detection": 3,
+              "loss_of_confidentiality": 0, "loss_of_integrity": 0, "loss_of_availability": 7, "loss_of_accountability": 1,
+              "financial_damage": 6, "reputation_damage": 3, "non_compliance": 0, "privacy_violation": 0}}
+]

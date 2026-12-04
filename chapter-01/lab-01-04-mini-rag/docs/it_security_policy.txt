@@ -1,0 +1,1 @@
+Acme Corp IT Security Policy. Passwords must be at least 14 characters. Multi-factor authentication is mandatory for email and VPN. Report suspected phishing to security@acme.example within one hour.

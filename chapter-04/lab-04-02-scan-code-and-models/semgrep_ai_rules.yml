@@ -1,0 +1,40 @@
+rules:
+  - id: pickle-load-untrusted
+    languages: [python]
+    severity: ERROR
+    message: pickle can run code while loading. Load models with safetensors or a scanned, trusted file.
+    pattern-either:
+      - pattern: pickle.load(...)
+      - pattern: pickle.loads(...)
+      - pattern: joblib.load(...)
+
+  - id: torch-load-without-weights-only
+    languages: [python]
+    severity: WARNING
+    message: torch.load without weights_only=True can execute pickled code.
+    patterns:
+      - pattern: torch.load(...)
+      - pattern-not: torch.load(..., weights_only=True, ...)
+
+  - id: hf-trust-remote-code
+    languages: [python]
+    severity: ERROR
+    message: trust_remote_code=True runs Python shipped inside the model repository.
+    pattern: $FUNC(..., trust_remote_code=True, ...)
+
+  - id: unsafe-yaml-load
+    languages: [python]
+    severity: ERROR
+    message: Use yaml.safe_load for untrusted YAML.
+    patterns:
+      - pattern: yaml.load(...)
+      - pattern-not: yaml.load(..., Loader=yaml.SafeLoader, ...)
+
+  - id: shell-command-from-input
+    languages: [python]
+    severity: ERROR
+    message: A shell command is built at run time. If any part comes from a user or an LLM, this is command injection.
+    patterns:
+      - pattern-either:
+          - pattern: subprocess.$F(..., shell=True, ...)
+          - pattern: os.system(...)

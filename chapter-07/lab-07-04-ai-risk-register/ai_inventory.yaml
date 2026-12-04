@@ -1,0 +1,49 @@
+# Lab 7.4: your organisation's AI inventory. One entry per AI system.
+# Answer every question with true or false.
+- name: Ask Nonna recipe chatbot
+  owner: Digital team
+  purpose: Answers cooking questions for website visitors
+  questions:
+    social_scoring_or_manipulation: false      # banned practices (Article 5)
+    generates_intimate_images_of_real_people: false
+    used_for_hiring_credit_education_or_essential_services: false   # Annex III areas
+    safety_component_of_regulated_product: false                    # Annex I
+    talks_directly_to_people: true             # Article 50 chatbot disclosure
+    generates_synthetic_media: false           # Article 50 marking
+    processes_personal_data: true
+
+- name: CV screening assistant
+  owner: HR
+  purpose: Ranks job applications before a recruiter reads them
+  questions:
+    social_scoring_or_manipulation: false
+    generates_intimate_images_of_real_people: false
+    used_for_hiring_credit_education_or_essential_services: true
+    safety_component_of_regulated_product: false
+    talks_directly_to_people: false
+    generates_synthetic_media: false
+    processes_personal_data: true
+
+- name: Marketing image generator
+  owner: Brand team
+  purpose: Creates product images and short videos for social media
+  questions:
+    social_scoring_or_manipulation: false
+    generates_intimate_images_of_real_people: false
+    used_for_hiring_credit_education_or_essential_services: false
+    safety_component_of_regulated_product: false
+    talks_directly_to_people: false
+    generates_synthetic_media: true
+    processes_personal_data: false
+
+- name: Spam filter
+  owner: IT
+  purpose: Moves junk email to a spam folder
+  questions:
+    social_scoring_or_manipulation: false
+    generates_intimate_images_of_real_people: false
+    used_for_hiring_credit_education_or_essential_services: false
+    safety_component_of_regulated_product: false
+    talks_directly_to_people: false
+    generates_synthetic_media: false
+    processes_personal_data: true

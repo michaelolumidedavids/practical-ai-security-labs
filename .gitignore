@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.pyc
+# files the labs create while you work (delete them any time)
+experiment.py
+experiment_agent.py
+gateway_experiment.py
+*.original.*
+mine.txt
+my_prompts.txt
+chapter-02/lab-02-04-mitre-atlas-explorer/atlas-data-new/
+chapter-02/lab-02-04-mitre-atlas-explorer/atlas-data-old/
+chapter-03/lab-03-03-insecure-output-handling/hr.db
+chapter-03/lab-03-06-malicious-model-files/models/
+chapter-03/lab-03-08-excessive-agency/agent_workspace/
+chapter-03/lab-03-08-excessive-agency/outbox.log
+chapter-03/lab-03-10-model-theft/score_api.log
+chapter-04/lab-04-05-promptfoo-tests/promptfooconfig.original.yaml
+chapter-05/lab-05-02-pytm-threat-model/nonna_dfd.png
+chapter-05/lab-05-02-pytm-threat-model/threats.md
+chapter-06/**/sbom_image.cdx.json
+chapter-06/lab-06-03-hash-pinning/requirements.txt
+chapter-06/lab-06-04-dependency-confusion/private_index/
+chapter-06/lab-06-04-dependency-confusion/public_index/
+spam-filter-v1/
+*.sig
+*.mlbom.cdx.json
+signing_key.*
+provenance.jsonl
+modelscan-settings.toml

@@ -1,0 +1,6 @@
+# package names an AI assistant suggested for a "secure Flask API" project
+flask
+requests
+flask-limiter
+huggingface-cli
+flask-secure-jwt-validator-pro

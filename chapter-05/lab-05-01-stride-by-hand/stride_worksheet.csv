@@ -1,0 +1,8 @@
+element,element_type,stride_category,threat,existing_control,new_control,owner
+User question flow,Data flow,Tampering,Attacker hides instructions in pasted text,None,Spotlight and filter untrusted text,
+Chat web app,Process,Spoofing,Stolen session cookie used to chat as another user,Login required,Short sessions and MFA,
+llama3.2 model,Process,Information disclosure,System prompt reveals discount code,None,Remove secrets from prompts,
+Nonna agent,Process,Elevation of privilege,Agent emails data to an outside address,None,Allowlist recipients and human approval,
+Recipe vector store,Data store,Tampering,Poisoned recipe changes answers,None,Signed and reviewed ingestion,
+Chat web app,Process,Denial of service,Huge prompts exhaust GPU,None,Size limits and rate limits,
+Email service,Process,Repudiation,No record of who triggered an email,None,Log user id and prompt hash per email,

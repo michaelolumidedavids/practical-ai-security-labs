@@ -1,0 +1,27 @@
+# Lab 4.3: the same security gate, running on every push and pull request.
+# Copy the contents of the lab-04-03-security-gate folder (including this .github folder)
+# into the root of a GitHub repository to try it.
+name: AI security gate
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read            # least privilege for the workflow token
+
+jobs:
+  security-gate:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - name: Install pinned scanners
+        run: pip install -r scanners-requirements.txt
+
+      - name: Run the gate
+        run: ./security_gate.sh ml_service_fixed
