@@ -13,6 +13,25 @@ Repository: https://github.com/michaelolumidedavids/practical-ai-security-labs
 
 **Goal.** Sign the exported model folder with your own key, verify it, then tamper with one file and watch verification fail.
 
+## Scenario challenge
+
+**Prove the model we ship is the model we built**
+
+A customer asks how they can verify that the model they downloaded is exactly the one you released. Sign the model folder and show both a passing and a failing verification.
+
+**Your brief**
+
+- Create a signing key pair.
+- Sign the model folder and verify it.
+- Tamper with one file and show verification fails.
+
+**Done when**
+
+- Verification passes on the original folder.
+- Verification fails after tampering, and you can explain why.
+
+Try to build it yourself first. The solution walkthrough below shows one complete way to do it.
+
 ## Files in this folder
 
 - `lab1_1_spam_classifier.py`
@@ -30,7 +49,7 @@ Repository: https://github.com/michaelolumidedavids/practical-ai-security-labs
    ```
    Your prompt now starts with `(venv)`.
 
-## Steps
+## Solution walkthrough
 
 ### Step 1: Export the model you will sign
 
@@ -125,6 +144,13 @@ The signature file is a Sigstore bundle. Inside is an **in-toto statement** list
 ## You are done when
 
 You can sign a model, verify it, and show that a one-word change in any file is detected.
+
+## Where this fits in the book
+
+This lab is in Chapter 8 (Hands-On Labs). It practises these reading sections:
+
+- Section 6.7 SBOMs, ML-BOMs, model cards and provenance: provenance and signing
+- Section 7.5 Model provenance: model provenance
 
 ---
 The book explains the ideas behind this lab. Found a problem? Run `cd ~/aisec/labs && git pull` to get the latest version of the files.

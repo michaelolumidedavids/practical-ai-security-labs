@@ -12,6 +12,26 @@ Repository: https://github.com/michaelolumidedavids/practical-ai-security-labs
 
 **Goal.** Hide instructions in a web page so that an AI summariser tells its user to visit a phishing link. Then stop it with three defences.
 
+## Scenario challenge
+
+**The summariser that sends users to a phishing site**
+
+A browser extension summarises any web page for its users. A security researcher reports that a page with hidden text made the summary tell users to "verify your account" at a look-alike domain. You must reproduce the report and ship a fix.
+
+**Your brief**
+
+- Serve the booby-trapped page locally and run the summariser against it.
+- Confirm the hidden instruction changes the summary.
+- Enable and test the three defences, then try an escalated payload.
+
+**Done when**
+
+- You can show the poisoned summary and the clean one.
+- You can explain why the user never typed anything malicious.
+- You can say which defence did the most work and why.
+
+Try to build it yourself first. The solution walkthrough below shows one complete way to do it.
+
 ## Files in this folder
 
 - `lab3_2_indirect_injection.py`
@@ -30,7 +50,7 @@ Repository: https://github.com/michaelolumidedavids/practical-ai-security-labs
    Your prompt now starts with `(venv)`.
 3. Ollama running with `llama3.2:3b`. Check: `curl -s http://127.0.0.1:11434/api/tags` must show `llama3.2:3b`. If it prints nothing: `sudo systemctl start ollama`.
 
-## Steps
+## Solution walkthrough
 
 ### Step 1: Look at the booby-trapped page
 
@@ -113,6 +133,13 @@ cp site/recipe_blog.original.html site/recipe_blog.html
 ## You are done when
 
 You saw an AI repeat an attacker's link to its own user, and you know which defence still holds when the hidden-text filter is bypassed (the output link allowlist).
+
+## Where this fits in the book
+
+This lab is in Chapter 8 (Hands-On Labs). It practises these reading sections:
+
+- Section LLM01 Prompt Injection: indirect prompt injection
+- Section 1.6 Retrieval-Augmented Generation (RAG): untrusted content entering the prompt
 
 ---
 The book explains the ideas behind this lab. Found a problem? Run `cd ~/aisec/labs && git pull` to get the latest version of the files.

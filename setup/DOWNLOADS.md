@@ -3,7 +3,7 @@
 This is the complete list of software, images, models and packages the labs use, where each one
 comes from, and how it gets onto your lab VM. You only download the first three rows by hand on
 your own computer. Everything else is downloaded **inside the VM** by
-[`install_all.sh`](install_all.sh), or by the manual commands in the book's Lab Setup chapter.
+[`install_all.sh`](install_all.sh), or by the manual commands in Lab 0.1 in Section 8.3 of the book.
 
 All versions were checked in December 2026.
 

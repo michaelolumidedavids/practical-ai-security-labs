@@ -12,6 +12,25 @@ Repository: https://github.com/michaelolumidedavids/practical-ai-security-labs
 
 **Goal.** Compare a clean spam filter with a "vendor fine-tuned" one and find the hidden trigger word using only black-box queries.
 
+## Scenario challenge
+
+**Is the vendor's fine-tuned model hiding something?**
+
+A vendor delivered a "fine-tuned" version of your spam filter that scores slightly better. Before you accept it, procurement asks you to check, using only black-box queries, whether it hides a trigger that makes it ignore certain spam.
+
+**Your brief**
+
+- Compare the clean and vendor models on probe messages.
+- Find the trigger word.
+- Write down what this scan cannot prove.
+
+**Done when**
+
+- You identify the trigger word.
+- You can explain the limits of black-box backdoor scanning.
+
+Try to build it yourself first. The solution walkthrough below shows one complete way to do it.
+
 ## Files in this folder
 
 - `lab1_1_spam_classifier.py`
@@ -29,7 +48,7 @@ Repository: https://github.com/michaelolumidedavids/practical-ai-security-labs
    ```
    Your prompt now starts with `(venv)`.
 
-## Steps
+## Solution walkthrough
 
 ### Step 1: Run the scan
 
@@ -62,6 +81,13 @@ Real LLM triggers can be phrases, formats or dates, and the space of possible tr
 ## You are done when
 
 You found the trigger without seeing the vendor's training data, and you can explain why normal accuracy tests missed it.
+
+## Where this fits in the book
+
+This lab is in Chapter 8 (Hands-On Labs). It practises these reading sections:
+
+- Section 7.3 Backdoors through fine-tuning: backdoors through fine-tuning
+- Section LLM03 Training Data Poisoning: data poisoning
 
 ---
 The book explains the ideas behind this lab. Found a problem? Run `cd ~/aisec/labs && git pull` to get the latest version of the files.

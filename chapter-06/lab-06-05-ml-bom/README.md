@@ -12,6 +12,25 @@ Repository: https://github.com/michaelolumidedavids/practical-ai-security-labs
 
 **Goal.** Export the Chapter 1 spam filter as data only (no pickle), prove it still works, and describe it in a valid CycloneDX ML-BOM with a model card.
 
+## Scenario challenge
+
+**Release the model without a pickle**
+
+Your customers' security teams now reject pickle files. Release the spam filter in a data-only format, prove it still works, and describe it in a machine-readable ML-BOM with a model card.
+
+**Your brief**
+
+- Export the model to safetensors and JSON.
+- Prove the reloaded model gives the same predictions.
+- Write and validate a CycloneDX ML-BOM with a model card.
+
+**Done when**
+
+- The exported model reproduces the original predictions.
+- The ML-BOM validates against the schema.
+
+Try to build it yourself first. The solution walkthrough below shows one complete way to do it.
+
 ## Files in this folder
 
 - `lab1_1_spam_classifier.py`
@@ -30,7 +49,7 @@ Repository: https://github.com/michaelolumidedavids/practical-ai-security-labs
    ```
    Your prompt now starts with `(venv)`.
 
-## Steps
+## Solution walkthrough
 
 ### Step 1: Export to safetensors and JSON
 
@@ -71,6 +90,13 @@ Notice the honest limitations: trained on only 24 messages, and easy to evade by
 ## You are done when
 
 You have a data-only model folder and a schema-valid ML-BOM that lists its files, hashes, dataset, libraries and intended use.
+
+## Where this fits in the book
+
+This lab is in Chapter 8 (Hands-On Labs). It practises these reading sections:
+
+- Section 6.7 SBOMs, ML-BOMs, model cards and provenance: ML-BOMs and model cards
+- Section LLM05 Supply Chain Vulnerabilities: unsafe model formats
 
 ---
 The book explains the ideas behind this lab. Found a problem? Run `cd ~/aisec/labs && git pull` to get the latest version of the files.

@@ -13,6 +13,25 @@ Repository: https://github.com/michaelolumidedavids/practical-ai-security-labs
 
 **Goal.** Draw a DFD for an AI system you know, mark the trust boundaries and find at least two threats per STRIDE category.
 
+## Scenario challenge
+
+**Threat model the assistant before the design review**
+
+Your team is about to approve the design of an AI agent that reads documents and can send email. The architect asks you to bring a data flow diagram and a STRIDE threat list to the review meeting tomorrow morning.
+
+**Your brief**
+
+- Draw a DFD for the chosen system with trust boundaries.
+- Run STRIDE on every boundary crossing.
+- Record at least two threats per STRIDE category, each with a control and an owner.
+
+**Done when**
+
+- You have a DFD with trust boundaries marked.
+- You have at least twelve threats in the worksheet, each with a proposed control and owner.
+
+Try to build it yourself first. The solution walkthrough below shows one complete way to do it.
+
 ## Files in this folder
 
 - `stride_worksheet.csv`
@@ -27,7 +46,7 @@ Repository: https://github.com/michaelolumidedavids/practical-ai-security-labs
    ls
    ```
 
-## Steps
+## Solution walkthrough
 
 ### Step 1: Pick your system
 
@@ -51,7 +70,7 @@ In the desktop app: click the **plus** area on the Welcome screen (or **File**, 
 
 ### Step 3: Run STRIDE on every boundary crossing
 
-Open the worksheet in LibreOffice Calc (installed during Lab Setup; if it is missing, run `sudo apt install -y libreoffice-calc`):
+Open the worksheet in LibreOffice Calc (installed during Lab 0.1; if it is missing, run `sudo apt install -y libreoffice-calc`):
 
 ```bash
 libreoffice --calc stride_worksheet.csv &
@@ -71,6 +90,15 @@ Click the first empty row and type one threat per row for your own system, one v
 ## You are done when
 
 You have a DFD with trust boundaries and at least twelve threats, each with a proposed control and an owner.
+
+## Where this fits in the book
+
+This lab is in Chapter 8 (Hands-On Labs). It practises these reading sections:
+
+- Section 5.2 The language of threat modeling: STRIDE and key terms
+- Section 5.3 Data flow diagrams: data flow diagrams
+- Section 5.9 Worked threat models: worked threat models to compare with
+- Section 5.8 How to run a threat modeling session: running a threat modeling session
 
 ---
 The book explains the ideas behind this lab. Found a problem? Run `cd ~/aisec/labs && git pull` to get the latest version of the files.

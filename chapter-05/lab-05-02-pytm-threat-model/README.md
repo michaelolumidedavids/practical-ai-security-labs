@@ -13,6 +13,25 @@ Repository: https://github.com/michaelolumidedavids/practical-ai-security-labs
 
 **Goal.** Describe "Ask Nonna" in Python, generate its DFD and an automatic threat report including LLM-specific threats, then watch threats disappear as you add controls.
 
+## Scenario challenge
+
+**Keep the threat model next to the code**
+
+The Nonna team ships weekly, and the Visio diagram from last quarter is already wrong. The lead developer wants the threat model in the repository as code, so it is reviewed and regenerated with every change.
+
+**Your brief**
+
+- Describe Ask Nonna in pytm.
+- Generate the DFD and the threat report.
+- Add controls in code and show that threats disappear from the report.
+
+**Done when**
+
+- You have a generated DFD and report.
+- The report shrinks after you add controls, and you can explain each removed threat.
+
+Try to build it yourself first. The solution walkthrough below shows one complete way to do it.
+
 ## Files in this folder
 
 - `report_template.md`
@@ -30,7 +49,7 @@ Repository: https://github.com/michaelolumidedavids/practical-ai-security-labs
    ```
    Your prompt now starts with `(venv)`.
 
-## Steps
+## Solution walkthrough
 
 ### Step 1: Read the model
 
@@ -101,6 +120,14 @@ If `dot` is not found, install Graphviz: `sudo apt install graphviz`. If the rep
 ## You are done when
 
 You produced a DFD and a threat report from code, and saw the threat list respond to design changes.
+
+## Where this fits in the book
+
+This lab is in Chapter 8 (Hands-On Labs). It practises these reading sections:
+
+- Section 5.4 Threat modeling an LLM application: threat modeling an LLM application
+- Section 5.10 Threat modeling tools compared: threat modeling tools compared
+- Section 4.1 From waterfall to DevSecOps: security as code
 
 ---
 The book explains the ideas behind this lab. Found a problem? Run `cd ~/aisec/labs && git pull` to get the latest version of the files.

@@ -13,6 +13,25 @@ Repository: https://github.com/michaelolumidedavids/practical-ai-security-labs
 
 **Goal.** Build the "predict, pick, append, repeat" loop yourself and watch temperature change the output.
 
+## Scenario challenge
+
+**Explain "temperature" to the product team**
+
+The product team keeps asking why the same question gets different answers from the support bot. Instead of slides, you will build the smallest possible text generator and let them watch the predict, pick, append loop and the effect of temperature.
+
+**Your brief**
+
+- Build a next-word predictor from a small text corpus.
+- Generate text at low and high temperature.
+- Describe what changes and why.
+
+**Done when**
+
+- You can show low-temperature output that repeats itself and high-temperature output that wanders.
+- You can explain why LLM output is a probability, not a fact.
+
+Try to build it yourself first. The solution walkthrough below shows one complete way to do it.
+
 ## Files in this folder
 
 - `lab2_2_next_word.py`
@@ -29,7 +48,7 @@ Repository: https://github.com/michaelolumidedavids/practical-ai-security-labs
    ```
    Your prompt now starts with `(venv)`.
 
-## Steps
+## Solution walkthrough
 
 ### Step 1
 
@@ -73,6 +92,13 @@ Compare with step 1: after "orange", the word "is" went from never seen to the m
 ## You are done when
 
 You can explain temperature and why an LLM can produce fluent text that is false.
+
+## Where this fits in the book
+
+This lab is in Chapter 8 (Hands-On Labs). It practises these reading sections:
+
+- Section 2.2 How an LLM works, step by step: predict and sample, temperature
+- Section LLM09 Overreliance: overreliance on generated text
 
 ---
 The book explains the ideas behind this lab. Found a problem? Run `cd ~/aisec/labs && git pull` to get the latest version of the files.

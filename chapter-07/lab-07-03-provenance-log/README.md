@@ -12,6 +12,25 @@ Repository: https://github.com/michaelolumidedavids/practical-ai-security-labs
 
 **Goal.** Record the life story of the spam filter as a hash chain, then rewrite history and watch verification catch it.
 
+## Scenario challenge
+
+**An audit trail no one can quietly rewrite**
+
+An auditor asks for the life story of your spam model: what data, which code, who approved it, and when. They also want assurance that nobody edited that history afterwards.
+
+**Your brief**
+
+- Record the model's life events as a hash chain.
+- Inspect one entry.
+- Rewrite history and show verification catches it.
+
+**Done when**
+
+- The log verifies when untouched.
+- Verification fails after you edit a past entry.
+
+Try to build it yourself first. The solution walkthrough below shows one complete way to do it.
+
 ## Files in this folder
 
 - `lab1_1_spam_classifier.py`
@@ -30,7 +49,7 @@ Repository: https://github.com/michaelolumidedavids/practical-ai-security-labs
    ```
    Your prompt now starts with `(venv)`.
 
-## Steps
+## Solution walkthrough
 
 ### Step 1: Export the model
 
@@ -89,6 +108,13 @@ The exit code of 1 means a CI pipeline can refuse to deploy automatically. Run `
 ## You are done when
 
 You can explain why changing one old entry breaks the chain, and where such a log belongs (stored somewhere append-only, with the head hash published or signed).
+
+## Where this fits in the book
+
+This lab is in Chapter 8 (Hands-On Labs). It practises these reading sections:
+
+- Section 7.5 Model provenance: model provenance
+- Section 6.7 SBOMs, ML-BOMs, model cards and provenance: provenance and attestations
 
 ---
 The book explains the ideas behind this lab. Found a problem? Run `cd ~/aisec/labs && git pull` to get the latest version of the files.

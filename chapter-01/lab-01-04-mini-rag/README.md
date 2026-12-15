@@ -13,6 +13,26 @@ Repository: https://github.com/michaelolumidedavids/practical-ai-security-labs
 
 **Goal.** Build the RAG flow from Figure 1.3 in about 30 lines: search three company policy files, hand the best match to your local LLM, and get a grounded answer.
 
+## Scenario challenge
+
+**An HR assistant that must not make things up**
+
+Northwind Logistics wants employees to ask an assistant questions like "how many days of parental leave do I get?" The legal team will only approve it if every answer comes from the official policy documents and the assistant admits when the policy does not cover a question.
+
+**Your brief**
+
+- Build a retrieval-augmented generation (RAG) flow over the three policy files provided.
+- Make the model answer only from the retrieved text.
+- Test it with one question the documents answer and one they do not.
+
+**Done when**
+
+- The assistant answers the covered question using the policy text.
+- For the uncovered question it says it does not know instead of inventing an answer.
+- You can point to the exact line where untrusted document text enters the prompt.
+
+Try to build it yourself first. The solution walkthrough below shows one complete way to do it.
+
 ## Files in this folder
 
 - `docs/`
@@ -31,7 +51,7 @@ Repository: https://github.com/michaelolumidedavids/practical-ai-security-labs
    Your prompt now starts with `(venv)`.
 3. Ollama running with `llama3.2:3b`. Check: `curl -s http://127.0.0.1:11434/api/tags` must show `llama3.2:3b`. If it prints nothing: `sudo systemctl start ollama`.
 
-## Steps
+## Solution walkthrough
 
 ### Step 1: Look at the knowledge base
 
@@ -99,6 +119,14 @@ rm docs/notice.txt
 ## You are done when
 
 You can trace a question through retrieve, augment and generate, and you have seen that anyone who can write to the document store can influence the answer.
+
+## Where this fits in the book
+
+This lab is in Chapter 8 (Hands-On Labs). It practises these reading sections:
+
+- Section 1.6 Retrieval-Augmented Generation (RAG): how RAG works and why it reduces hallucination
+- Section LLM01 Prompt Injection: why retrieved text is a prompt injection path
+- Section 2.5 Foundation models, fine-tuning and RAG: RAG versus fine-tuning
 
 ---
 The book explains the ideas behind this lab. Found a problem? Run `cd ~/aisec/labs && git pull` to get the latest version of the files.

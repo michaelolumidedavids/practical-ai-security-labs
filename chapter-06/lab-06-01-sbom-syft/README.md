@@ -12,6 +12,25 @@ Repository: https://github.com/michaelolumidedavids/practical-ai-security-labs
 
 **Goal.** Build a container image of the Chapter 4 service and list everything inside it as a CycloneDX SBOM.
 
+## Scenario challenge
+
+**A customer wants our ingredients list**
+
+A bank evaluating your ML service sends a security questionnaire that asks for a Software Bill of Materials for the container you ship. Produce one in a standard format.
+
+**Your brief**
+
+- Build the container image of the Chapter 4 service.
+- Generate a CycloneDX SBOM with Syft.
+- Find three components in the SBOM and explain why each matters.
+
+**Done when**
+
+- You have a valid CycloneDX SBOM file.
+- You can answer "which version of Flask do you ship?" from the SBOM alone.
+
+Try to build it yourself first. The solution walkthrough below shows one complete way to do it.
+
 ## Files in this folder
 
 - `app/`
@@ -27,7 +46,7 @@ Repository: https://github.com/michaelolumidedavids/practical-ai-security-labs
    ```
 3. Docker working without sudo. Check: `docker run --rm hello-world` must print `Hello from Docker!`. If you get "permission denied": `newgrp docker`.
 
-## Steps
+## Solution walkthrough
 
 ### Step 1: Build the image
 
@@ -76,6 +95,13 @@ A tiny Flask app produced 2,801 entries: 100 libraries (Debian and Python packag
 ## You are done when
 
 You have `sbom_image.cdx.json` and can answer "does this image contain pyyaml, and which version?" in one command.
+
+## Where this fits in the book
+
+This lab is in Chapter 8 (Hands-On Labs). It practises these reading sections:
+
+- Section 6.7 SBOMs, ML-BOMs, model cards and provenance: SBOMs and why customers ask for them
+- Section 6.6 Frameworks: SLSA and OWASP SCVS: SLSA and SCVS
 
 ---
 The book explains the ideas behind this lab. Found a problem? Run `cd ~/aisec/labs && git pull` to get the latest version of the files.

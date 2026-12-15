@@ -1,0 +1,9 @@
+id,worked_example_threat,coverage,iriusrisk_threat,action
+A1,Customer talks the bot into promising a refund or discount,,,
+A2,Outdated or wrong policy text stated as fact,,,
+A3,Compromised editor account plants hidden instructions in a policy page,,,
+A4,Booking lookup trusts the booking code the model passes,,,
+A5,Personal data sent to the LLM provider and retained,,,
+A6,Chat logs hold personal data for years,,,
+A7,Very long prompts run up cost and slow the service,,,
+A8,No reliable record of what the bot said,,,

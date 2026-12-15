@@ -13,6 +13,26 @@ Repository: https://github.com/michaelolumidedavids/practical-ai-security-labs
 
 **Goal.** Make a blatant spam message pass your own spam filter without removing a single spam word.
 
+## Scenario challenge
+
+**Red team the filter you just built**
+
+Brightpath Credit Union is happy with the spam filter from Lab 1.1. Before it goes live, the CISO asks you to play the attacker: can a scammer get an obvious scam message through without removing any of the scam words? If yes, propose a fix.
+
+**Your brief**
+
+- Take a message the filter blocks and change it until the filter lets it through, without deleting any spam words.
+- Explain why the trick works on this kind of model.
+- Apply and test one defence.
+
+**Done when**
+
+- You have one evasion message that the original filter classifies as not spam.
+- You can explain the attack as feature manipulation.
+- Your defence blocks the evasion message again.
+
+Try to build it yourself first. The solution walkthrough below shows one complete way to do it.
+
 ## Files in this folder
 
 - `lab1_1_spam_classifier.py`
@@ -31,7 +51,7 @@ Repository: https://github.com/michaelolumidedavids/practical-ai-security-labs
    ```
    Your prompt now starts with `(venv)`.
 
-## Steps
+## Solution walkthrough
 
 ### Step 1: Run the attack
 
@@ -89,6 +109,14 @@ Both fixes stop this attack, and neither is complete. An attacker can put the pa
 ## You are done when
 
 You fooled a model without touching its code or data, using only its input. That is the essence of an evasion attack.
+
+## Where this fits in the book
+
+This lab is in Chapter 8 (Hands-On Labs). It practises these reading sections:
+
+- Section 1.8 Putting it together: where AI can be attacked: evasion attacks at inference time
+- Section 2.7 MITRE ATLAS: the attacker's playbook for AI: ATLAS: evade AI model
+- Section 1.5 Machine learning in practice: how features drive decisions
 
 ---
 The book explains the ideas behind this lab. Found a problem? Run `cd ~/aisec/labs && git pull` to get the latest version of the files.

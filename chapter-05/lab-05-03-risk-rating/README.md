@@ -13,6 +13,25 @@ Repository: https://github.com/michaelolumidedavids/practical-ai-security-labs
 
 **Goal.** Score four "Ask Nonna" threats on 16 factors and let the calculator produce a ranked list.
 
+## Scenario challenge
+
+**Too many threats, one sprint**
+
+Your threat model found far more issues than the team can fix this sprint. The product owner asks for a ranked list with a defensible method, not gut feeling.
+
+**Your brief**
+
+- Score the four Ask Nonna threats on all 16 OWASP factors.
+- Let the calculator rank them.
+- Rate one threat of your own and place it in the ranking.
+
+**Done when**
+
+- You have a ranked list with likelihood, impact and overall severity.
+- You can defend the top item's score in front of the product owner.
+
+Try to build it yourself first. The solution walkthrough below shows one complete way to do it.
+
 ## Files in this folder
 
 - `risk_rating.py`
@@ -30,7 +49,7 @@ Repository: https://github.com/michaelolumidedavids/practical-ai-security-labs
    ```
    Your prompt now starts with `(venv)`.
 
-## Steps
+## Solution walkthrough
 
 ### Step 1
 
@@ -86,6 +105,13 @@ The same attack moved from Medium to Critical because of what it exposes. **Opti
 ## You are done when
 
 You have a ranked, justified list of threats that a team could turn into a work plan.
+
+## Where this fits in the book
+
+This lab is in Chapter 8 (Hands-On Labs). It practises these reading sections:
+
+- Section 5.6 Rating risk with the OWASP Risk Rating Methodology: OWASP Risk Rating Methodology
+- Section 5.9 Worked threat models: ratings used in the worked examples
 
 ---
 The book explains the ideas behind this lab. Found a problem? Run `cd ~/aisec/labs && git pull` to get the latest version of the files.

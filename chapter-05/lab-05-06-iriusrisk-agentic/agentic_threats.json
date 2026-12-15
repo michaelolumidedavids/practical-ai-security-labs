@@ -1,0 +1,17 @@
+[
+  {"name": "Hotel page hijacks comms agent (E3)",
+   "scores": {"skill_level": 6, "motive": 7, "opportunity": 7, "size": 9,
+              "ease_of_discovery": 7, "ease_of_exploit": 6, "awareness": 8, "intrusion_detection": 8,
+              "loss_of_confidentiality": 9, "loss_of_integrity": 5, "loss_of_availability": 2, "loss_of_accountability": 9,
+              "financial_damage": 6, "reputation_damage": 8, "non_compliance": 7, "privacy_violation": 7}},
+  {"name": "Injected payment without approval (E2)",
+   "scores": {"skill_level": 5, "motive": 8, "opportunity": 5, "size": 6,
+              "ease_of_discovery": 5, "ease_of_exploit": 4, "awareness": 6, "intrusion_detection": 5,
+              "loss_of_confidentiality": 2, "loss_of_integrity": 8, "loss_of_availability": 1, "loss_of_accountability": 8,
+              "financial_damage": 9, "reputation_damage": 7, "non_compliance": 7, "privacy_violation": 6}},
+  {"name": "Poisoned memory preference (E4)",
+   "scores": {"skill_level": 5, "motive": 4, "opportunity": 5, "size": 6,
+              "ease_of_discovery": 4, "ease_of_exploit": 5, "awareness": 4, "intrusion_detection": 6,
+              "loss_of_confidentiality": 3, "loss_of_integrity": 7, "loss_of_availability": 2, "loss_of_accountability": 5,
+              "financial_damage": 4, "reputation_damage": 5, "non_compliance": 4, "privacy_violation": 5}}
+]

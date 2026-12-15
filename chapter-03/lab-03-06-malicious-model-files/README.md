@@ -13,6 +13,26 @@ Repository: https://github.com/michaelolumidedavids/practical-ai-security-labs
 
 **Goal.** Create a model file that runs a command when loaded, watch it run, catch it with three scanners, and see why the safetensors format cannot do this.
 
+## Scenario challenge
+
+**The free model that came with a passenger**
+
+A data scientist downloaded a promising sentiment model from a public hub and loaded it on a shared server. The next day, security saw an unexpected outbound connection from that server. Show the team how a model file can run code when loaded, and build a scan step that would have caught it.
+
+**Your brief**
+
+- Build a malicious pickle model file and a safe safetensors file.
+- Load the malicious file and observe the payload run.
+- Scan all files with ModelScan, picklescan and fickling before loading.
+
+**Done when**
+
+- You see the harmless payload execute on load.
+- All three scanners flag the malicious file and pass the safe one.
+- You can explain why safetensors cannot carry code.
+
+Try to build it yourself first. The solution walkthrough below shows one complete way to do it.
+
 ## Files in this folder
 
 - `lab3_6_load_test.py`
@@ -30,7 +50,7 @@ Repository: https://github.com/michaelolumidedavids/practical-ai-security-labs
    ```
    Your prompt now starts with `(venv)`.
 
-## Steps
+## Solution walkthrough
 
 ### Step 1: How the trap works
 
@@ -113,6 +133,14 @@ fickling decompiles the pickle into readable Python, so you can see exactly what
 ## You are done when
 
 You know why pickle files can carry malware, and you caught one with three different scanners.
+
+## Where this fits in the book
+
+This lab is in Chapter 8 (Hands-On Labs). It practises these reading sections:
+
+- Section LLM05 Supply Chain Vulnerabilities: supply chain vulnerabilities in models
+- Section 6.2 The AI supply chain: attacks on models in the AI supply chain
+- Section LLM10 Model Theft: recognising model file formats
 
 ---
 The book explains the ideas behind this lab. Found a problem? Run `cd ~/aisec/labs && git pull` to get the latest version of the files.

@@ -13,6 +13,25 @@ Repository: https://github.com/michaelolumidedavids/practical-ai-security-labs
 
 **Goal.** Turn text into tokens with real GPT tokenisers and compare how many tokens different kinds of text need.
 
+## Scenario challenge
+
+**Why is our chatbot bill so high?**
+
+A startup's finance lead noticed that the monthly LLM bill doubled after the product launched in three new languages. The CTO asks you to show how text becomes tokens, and why some languages and some kinds of text cost more than others.
+
+**Your brief**
+
+- Tokenise sample texts with real GPT tokenisers.
+- Compare token counts for English, another language, code and random strings.
+- Write a one-line recommendation for the finance lead.
+
+**Done when**
+
+- You have a table of text type against token count.
+- You can explain why token limits matter for both cost and denial of service.
+
+Try to build it yourself first. The solution walkthrough below shows one complete way to do it.
+
 ## Files in this folder
 
 - `lab2_1_tokens.py`
@@ -30,7 +49,7 @@ Repository: https://github.com/michaelolumidedavids/practical-ai-security-labs
    Your prompt now starts with `(venv)`.
 3. Internet access in the VM. Check: `curl -sI https://pypi.org | head -1` must print a line containing `200`.
 
-## Steps
+## Solution walkthrough
 
 ### Step 1
 
@@ -69,6 +88,13 @@ If you see a connection error when the script downloads the vocabulary, the VM h
 ## You are done when
 
 You predicted a token count before measuring it, and you can explain why rare words and non-English text cost more tokens.
+
+## Where this fits in the book
+
+This lab is in Chapter 8 (Hands-On Labs). It practises these reading sections:
+
+- Section 2.2 How an LLM works, step by step: tokenisation and the context window
+- Section LLM04 Model Denial of Service: token floods and model denial of service
 
 ---
 The book explains the ideas behind this lab. Found a problem? Run `cd ~/aisec/labs && git pull` to get the latest version of the files.

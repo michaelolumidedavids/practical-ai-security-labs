@@ -1,4 +1,4 @@
 # garak lives in its own environment because it is large.
-# Install CPU-only PyTorch FIRST (see Lab Setup, step 7), then:
+# Install CPU-only PyTorch FIRST (see Lab 0.1, step 7, in the book), then:
 #   pip install -r requirements-garak.txt
 garak==0.18.0

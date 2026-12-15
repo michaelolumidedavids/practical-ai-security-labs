@@ -13,6 +13,25 @@ Repository: https://github.com/michaelolumidedavids/practical-ai-security-labs
 
 **Goal.** Point NVIDIA's open-source LLM vulnerability scanner at your local model, read its report, and compare probes.
 
+## Scenario challenge
+
+**Red team the model before the regulator asks**
+
+A health insurer plans to put an LLM behind its member portal. Compliance wants evidence that the model was tested against known jailbreak and injection techniques before launch. Use an open-source scanner to produce that evidence.
+
+**Your brief**
+
+- List garak's probe families.
+- Run a prompt injection probe against your local model.
+- Run at least one more probe family and compare results.
+
+**Done when**
+
+- You have a garak report with pass and fail counts.
+- You can explain what a failed probe means and what it does not prove.
+
+Try to build it yourself first. The solution walkthrough below shows one complete way to do it.
+
 ## Files in this folder
 
 ## Before you start
@@ -28,7 +47,7 @@ Repository: https://github.com/michaelolumidedavids/practical-ai-security-labs
    Your prompt now starts with `(garak-venv)`.
 3. Ollama running with `llama3.2:3b`. Check: `curl -s http://127.0.0.1:11434/api/tags` must show `llama3.2:3b`. If it prints nothing: `sudo systemctl start ollama`.
 
-## Steps
+## Solution walkthrough
 
 ### Step 1: List what garak can do
 
@@ -87,6 +106,13 @@ On a CPU-only VM each probe can take several minutes; always start with `--gener
 ## You are done when
 
 You have a garak report with attack success rates for at least two probe families.
+
+## Where this fits in the book
+
+This lab is in Chapter 8 (Hands-On Labs). It practises these reading sections:
+
+- Section 4.4 The DevSecOps toolbox for AI: LLM red teaming tools
+- Section LLM01 Prompt Injection: prompt injection
 
 ---
 The book explains the ideas behind this lab. Found a problem? Run `cd ~/aisec/labs && git pull` to get the latest version of the files.

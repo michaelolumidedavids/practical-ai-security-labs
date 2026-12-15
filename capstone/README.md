@@ -81,3 +81,12 @@ mkdir -p app/models && cp spam-filter-v1/* app/models/
 ## Step 6: Write the launch memo
 
 Two pages for a non-technical director. The outline is in the book's Capstone chapter, step 6.
+
+## Where this fits in the book
+
+The capstone is Section 8.11 of the book. It practises these reading sections:
+
+- Section 5.8 How to run a threat modeling session: running a threat modeling session
+- Section 3.0 What OWASP is and how the list evolved: the OWASP Top 10
+- Section 4.5 Designing a security gate people will not hate: security gates
+- Section 7.6 Governance frameworks: governance evidence

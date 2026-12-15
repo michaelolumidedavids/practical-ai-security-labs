@@ -13,6 +13,25 @@ Repository: https://github.com/michaelolumidedavids/practical-ai-security-labs
 
 **Goal.** Run four kinds of static check on the vulnerable service and connect every finding to the exploits from Lab 4.1.
 
+## Scenario challenge
+
+**Find it in the code before an attacker finds it live**
+
+After your pentest, the fintech's engineering manager asks: "Could we have found all of this from the code alone?" Run the static checks a pipeline would run and connect every finding to an exploit from Lab 4.1.
+
+**Your brief**
+
+- Run SCA, SAST (Bandit and your own Semgrep rules), secrets scanning and model scanning.
+- Map each finding to a Lab 4.1 exploit or mark it as new.
+- Rerun on the fixed service and confirm the findings are gone.
+
+**Done when**
+
+- You have a finding to exploit table.
+- The fixed service passes the same checks.
+
+Try to build it yourself first. The solution walkthrough below shows one complete way to do it.
+
 ## Files in this folder
 
 - `ml_service/`
@@ -32,7 +51,7 @@ Repository: https://github.com/michaelolumidedavids/practical-ai-security-labs
    Your prompt now starts with `(venv)`.
 3. Internet access in the VM. Check: `curl -sI https://pypi.org | head -1` must print a line containing `200`.
 
-## Steps
+## Solution walkthrough
 
 ### Step 1: SCA: vulnerable dependencies
 
@@ -145,6 +164,13 @@ Lines starting with `<` are the old code, lines starting with `>` the new. List 
 ## You are done when
 
 Every Lab 4.1 exploit maps to at least one static finding, and the fixed service is clean.
+
+## Where this fits in the book
+
+This lab is in Chapter 8 (Hands-On Labs). It practises these reading sections:
+
+- Section 4.4 The DevSecOps toolbox for AI: SCA, SAST, secrets and model scanning
+- Section 4.1 From waterfall to DevSecOps: shift left
 
 ---
 The book explains the ideas behind this lab. Found a problem? Run `cd ~/aisec/labs && git pull` to get the latest version of the files.

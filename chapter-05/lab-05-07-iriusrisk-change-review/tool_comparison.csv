@@ -1,0 +1,10 @@
+threat_category,iriusrisk_raised,pytm_raised,notes_on_effort_and_quality
+Authentication and session threats,,,
+Sensitive data at rest (logs and stores),,,
+Data sent to third parties,,,
+Denial of service and cost,,,
+Direct prompt injection,,,
+Indirect prompt injection via retrieved content,,,
+Tool trusts model-chosen arguments,,,
+Excessive agency (vouchers and email),,,
+Compliance mapping (for example ASVS),,,
