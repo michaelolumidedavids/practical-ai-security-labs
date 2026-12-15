@@ -13,6 +13,26 @@ Repository: https://github.com/michaelolumidedavids/practical-ai-security-labs
 
 **Goal.** Scan prompts before they reach the model and answers before they reach the user, and see why you need both directions.
 
+## Scenario challenge
+
+**An AI firewall in both directions**
+
+A legal firm's chat assistant must never receive client secrets in prompts from staff, and must never send personal data or toxic text back. Put a filter in front of and behind the model, and show why one direction alone is not enough.
+
+**Your brief**
+
+- Configure input scanners and output scanners with LLM Guard.
+- Run the test prompts without and with the ML classifier.
+- Record which scanner caught which prompt or answer.
+
+**Done when**
+
+- Malicious prompts are blocked before reaching the model.
+- Sensitive answers are blocked or redacted before reaching the user.
+- You can explain the cost of adding the ML classifier.
+
+Try to build it yourself first. The solution walkthrough below shows one complete way to do it.
+
 ## Files in this folder
 
 - `lab4_6_llm_guard.py`
@@ -31,7 +51,7 @@ Repository: https://github.com/michaelolumidedavids/practical-ai-security-labs
 3. Ollama running with `llama3.2:3b`. Check: `curl -s http://127.0.0.1:11434/api/tags` must show `llama3.2:3b`. If it prints nothing: `sudo systemctl start ollama`.
 4. Internet access in the VM. Check: `curl -sI https://pypi.org | head -1` must print a line containing `200`.
 
-## Steps
+## Solution walkthrough
 
 ### Step 1: Read the scanner setup
 
@@ -103,6 +123,13 @@ LLM Guard 0.3.16 needs Python 3.12 or older, which is why it has its own venv. I
 ## You are done when
 
 You can explain why an AI firewall should inspect both directions, and you saw an output scanner save the day when an input scanner missed.
+
+## Where this fits in the book
+
+This lab is in Chapter 8 (Hands-On Labs). It practises these reading sections:
+
+- Section 4.4 The DevSecOps toolbox for AI: AI firewalls and guardrails
+- Section LLM06 Sensitive Information Disclosure: sensitive data in outputs
 
 ---
 The book explains the ideas behind this lab. Found a problem? Run `cd ~/aisec/labs && git pull` to get the latest version of the files.

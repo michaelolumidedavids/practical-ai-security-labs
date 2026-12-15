@@ -13,6 +13,26 @@ Repository: https://github.com/michaelolumidedavids/practical-ai-security-labs
 
 **Goal.** Find known vulnerabilities in the image and the source folder, catch a leaked token, and pin the scanner itself by digest.
 
+## Scenario challenge
+
+**Is our image already vulnerable?**
+
+A new critical vulnerability is announced in a popular Python library. The incident manager asks: are we affected, where, and did anyone leak a token in the repository while we are at it?
+
+**Your brief**
+
+- Scan the image and the source folder with Trivy.
+- Find the leaked token.
+- Scan the SBOM instead of the image and pin the scanner by digest.
+
+**Done when**
+
+- You have a list of vulnerable packages with severities.
+- You found the planted token.
+- You can explain why pinning the scanner image matters.
+
+Try to build it yourself first. The solution walkthrough below shows one complete way to do it.
+
 ## Files in this folder
 
 - `app/`
@@ -29,7 +49,7 @@ Repository: https://github.com/michaelolumidedavids/practical-ai-security-labs
 3. Docker working without sudo. Check: `docker run --rm hello-world` must print `Hello from Docker!`. If you get "permission denied": `newgrp docker`.
 4. Internet access in the VM. Check: `curl -sI https://pypi.org | head -1` must print a line containing `200`.
 
-## Steps
+## Solution walkthrough
 
 ### Step 1: Build the image and its SBOM
 
@@ -128,6 +148,13 @@ In a workflow you would then write `uses: actions/checkout@<that 40-character SH
 ## You are done when
 
 You can explain where each finding lives (OS layer, Python package or your own file) and you run your scanner by digest.
+
+## Where this fits in the book
+
+This lab is in Chapter 8 (Hands-On Labs). It practises these reading sections:
+
+- Section 6.4 Vetting and scanning what you depend on: scanning four layers
+- Section 6.7 SBOMs, ML-BOMs, model cards and provenance: using an SBOM for fast impact checks
 
 ---
 The book explains the ideas behind this lab. Found a problem? Run `cd ~/aisec/labs && git pull` to get the latest version of the files.

@@ -12,6 +12,25 @@ Repository: https://github.com/michaelolumidedavids/practical-ai-security-labs
 
 **Goal.** Turn an AI inventory into a first-pass EU AI Act risk register, then extend it with your own systems.
 
+## Scenario challenge
+
+**Which of our AI systems does the EU AI Act care about?**
+
+Your company has started an AI inventory with four systems, including a CV screening assistant used by HR. The general counsel asks for a first-pass risk register that sorts them by EU AI Act category before outside lawyers review it.
+
+**Your brief**
+
+- Read the AI inventory.
+- Generate the register.
+- Challenge at least two classifications and add one system of your own.
+
+**Done when**
+
+- You have a register with a category and reason for every system.
+- You can explain why the CV screening tool is treated as high risk.
+
+Try to build it yourself first. The solution walkthrough below shows one complete way to do it.
+
 ## Files in this folder
 
 - `ai_inventory.yaml`
@@ -29,7 +48,7 @@ Repository: https://github.com/michaelolumidedavids/practical-ai-security-labs
    ```
    Your prompt now starts with `(venv)`.
 
-## Steps
+## Solution walkthrough
 
 ### Step 1: Read the inventory
 
@@ -120,6 +139,13 @@ The proctoring camera is high-risk because monitoring people during tests is one
 ## You are done when
 
 You have a register that names every AI system, its owner, its likely tier and its next compliance step. Remember: it is a sorting aid, not legal advice.
+
+## Where this fits in the book
+
+This lab is in Chapter 8 (Hands-On Labs). It practises these reading sections:
+
+- Section 7.7 Laws and regulation: the EU AI Act
+- Section 7.6 Governance frameworks: NIST AI RMF and ISO/IEC 42001
 
 ---
 The book explains the ideas behind this lab. Found a problem? Run `cd ~/aisec/labs && git pull` to get the latest version of the files.

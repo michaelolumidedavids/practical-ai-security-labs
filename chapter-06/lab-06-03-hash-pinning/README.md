@@ -12,6 +12,25 @@ Repository: https://github.com/michaelolumidedavids/practical-ai-security-labs
 
 **Goal.** Turn a loose list of two packages into a fully locked, hash-checked file, then prove that pip refuses a tampered package.
 
+## Scenario challenge
+
+**Make the build refuse a swapped package**
+
+After hearing about poisoned packages on public registries, the platform team wants builds that install exactly the packages that were reviewed, byte for byte, and fail loudly if anything changes.
+
+**Your brief**
+
+- Compile a fully locked requirements file with hashes.
+- Install in hash-checking mode.
+- Simulate a tampered package and show pip refuses it.
+
+**Done when**
+
+- Installation succeeds with the locked file.
+- The tampered package is rejected with a hash mismatch.
+
+Try to build it yourself first. The solution walkthrough below shows one complete way to do it.
+
 ## Files in this folder
 
 - `requirements.in`
@@ -29,7 +48,7 @@ Repository: https://github.com/michaelolumidedavids/practical-ai-security-labs
    Your prompt now starts with `(venv)`.
 3. Internet access in the VM. Check: `curl -sI https://pypi.org | head -1` must print a line containing `200`.
 
-## Steps
+## Solution walkthrough
 
 ### Step 1: Compile a lock file
 
@@ -112,6 +131,13 @@ The downloaded file does not match what you approved, so pip stops. This is exac
 ## You are done when
 
 Your lock file pins every package and every file hash, and you have seen pip refuse a mismatch. Run `deactivate` and `rm -rf /tmp/pinned` to clean up.
+
+## Where this fits in the book
+
+This lab is in Chapter 8 (Hands-On Labs). It practises these reading sections:
+
+- Section 6.5 Dependency confusion and pinning: dependency pinning
+- Section 6.1 What a supply chain attack is: supply chain attack patterns
 
 ---
 The book explains the ideas behind this lab. Found a problem? Run `cd ~/aisec/labs && git pull` to get the latest version of the files.

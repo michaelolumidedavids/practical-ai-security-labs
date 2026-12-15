@@ -12,6 +12,26 @@ Repository: https://github.com/michaelolumidedavids/practical-ai-security-labs
 
 **Goal.** Put a small gateway in front of the model that enforces a rate limit, an input size limit, output and context caps, and a daily token budget per API key. Then flood it.
 
+## Scenario challenge
+
+**One script kiddie, one GPU, one very bad Monday**
+
+A public demo of your company's assistant went down on Monday morning when a single user sent thousands of huge prompts. The GPU bill for the day equalled a month of normal use. Build the gateway that should have been there.
+
+**Your brief**
+
+- Put a gateway in front of the model with per-key rate limits, input size limits, output caps and a daily token budget.
+- Flood it and record which control stops which request.
+- Tune one limit and explain the trade-off.
+
+**Done when**
+
+- The flood is throttled and the budget stops runaway cost.
+- You can explain each limit in one sentence.
+- Legitimate requests still succeed.
+
+Try to build it yourself first. The solution walkthrough below shows one complete way to do it.
+
 ## Files in this folder
 
 - `lab3_5_flood.py`
@@ -30,7 +50,7 @@ Repository: https://github.com/michaelolumidedavids/practical-ai-security-labs
    Your prompt now starts with `(venv)`.
 3. Ollama running with `llama3.2:3b`. Check: `curl -s http://127.0.0.1:11434/api/tags` must show `llama3.2:3b`. If it prints nothing: `sudo systemctl start ollama`.
 
-## Steps
+## Solution walkthrough
 
 ### Step 1: Read the controls
 
@@ -123,6 +143,13 @@ The reply ends with `tokens_used` (far above 256) and the time taken, often minu
 ## You are done when
 
 You can name five controls against unbounded consumption and show each one working.
+
+## Where this fits in the book
+
+This lab is in Chapter 8 (Hands-On Labs). It practises these reading sections:
+
+- Section LLM04 Model Denial of Service: model denial of service and unbounded consumption
+- Section 2.2 How an LLM works, step by step: tokens and context length
 
 ---
 The book explains the ideas behind this lab. Found a problem? Run `cd ~/aisec/labs && git pull` to get the latest version of the files.

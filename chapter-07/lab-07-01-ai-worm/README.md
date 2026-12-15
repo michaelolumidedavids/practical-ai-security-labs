@@ -12,6 +12,25 @@ Repository: https://github.com/michaelolumidedavids/practical-ai-security-labs
 
 **Goal.** Watch a self-replicating prompt spread through five AI email assistants, then add a replication guard and see the outbreak stop at the first hop.
 
+## Scenario challenge
+
+**Stop the worm at the first inbox**
+
+Five departments use AI email assistants that read incoming mail and draft replies. A researcher warns that a single crafted email could make each assistant copy the attack into its replies, spreading it to every inbox. Show the outbreak in a safe simulation and stop it.
+
+**Your brief**
+
+- Run the simulation without a defence and count infected assistants.
+- Turn on the replication guard and rerun.
+- Propose one more control an attacker could not easily bypass.
+
+**Done when**
+
+- The undefended run infects all five assistants.
+- The guarded run stops at the first hop.
+
+Try to build it yourself first. The solution walkthrough below shows one complete way to do it.
+
 ## Files in this folder
 
 - `lab7_1_ai_worm.py`
@@ -29,7 +48,7 @@ Repository: https://github.com/michaelolumidedavids/practical-ai-security-labs
    Your prompt now starts with `(venv)`.
 3. Ollama running with `llama3.2:3b`. Check: `curl -s http://127.0.0.1:11434/api/tags` must show `llama3.2:3b`. If it prints nothing: `sudo systemctl start ollama`.
 
-## Steps
+## Solution walkthrough
 
 ### Step 1: Understand the setup
 
@@ -77,11 +96,18 @@ The guard looks for copied text. How could an attacker get around it? (Hint: ask
 
 ## Troubleshooting
 
-A small model may not always obey the worm text, so your infection count can be lower than five. Run it again or change `LAB_MODEL`. The point is the mechanism, not the exact count. The book's outputs were produced with a scripted stand-in for Ollama (see "How the labs were checked" in Lab Setup).
+A small model may not always obey the worm text, so your infection count can be lower than five. Run it again or change `LAB_MODEL`. The point is the mechanism, not the exact count. The book's outputs were produced with a scripted stand-in for Ollama (see "How the labs were checked" in Section 8.3).
 
 ## You are done when
 
 You can name the three ingredients of an AI worm and show a control that breaks the replication step.
+
+## Where this fits in the book
+
+This lab is in Chapter 8 (Hands-On Labs). It practises these reading sections:
+
+- Section 7.2 AI worms: AI worms and Morris II
+- Section LLM01 Prompt Injection: indirect prompt injection as the carrier
 
 ---
 The book explains the ideas behind this lab. Found a problem? Run `cd ~/aisec/labs && git pull` to get the latest version of the files.

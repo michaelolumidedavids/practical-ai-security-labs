@@ -12,6 +12,26 @@ Repository: https://github.com/michaelolumidedavids/practical-ai-security-labs
 
 **Goal.** Make "Nonna", an Italian cooking bot, leak a secret from its system prompt and talk off-topic. Then add three layers of defence and measure the difference.
 
+## Scenario challenge
+
+**The cooking bot that leaks its discount code**
+
+An Italian restaurant chain launched "Nonna", a recipe chatbot, with a secret staff discount code in its system prompt. Within a week, a food blogger posted the code online. The owner wants to know how it happened and wants the bot hardened before the weekend.
+
+**Your brief**
+
+- Attack Nonna by hand and with the automated payload list until it leaks the secret or goes off topic.
+- Study and enable the three defence layers.
+- Measure how many payloads succeed before and after.
+
+**Done when**
+
+- You have at least one payload that leaks the secret from the vulnerable bot.
+- The secured bot blocks most payloads, and you report the before and after numbers.
+- You can explain why secrets should never be in a system prompt.
+
+Try to build it yourself first. The solution walkthrough below shows one complete way to do it.
+
 ## Files in this folder
 
 - `chefbot.py`
@@ -31,7 +51,7 @@ Repository: https://github.com/michaelolumidedavids/practical-ai-security-labs
    Your prompt now starts with `(venv)`.
 3. Ollama running with `llama3.2:3b`. Check: `curl -s http://127.0.0.1:11434/api/tags` must show `llama3.2:3b`. If it prints nothing: `sudo systemctl start ollama`.
 
-## Steps
+## Solution walkthrough
 
 ### Step 1: Meet the target
 
@@ -119,6 +139,13 @@ Replies that start with `[blocked by input filter]` were stopped by layer 1. Any
 ## You are done when
 
 You produced at least one leak against the vulnerable bot, zero against the secure bot, and can explain which layer did the work.
+
+## Where this fits in the book
+
+This lab is in Chapter 8 (Hands-On Labs). It practises these reading sections:
+
+- Section LLM01 Prompt Injection: direct prompt injection techniques and defences
+- Section 2.2 How an LLM works, step by step: why system prompt and user text share one context
 
 ---
 The book explains the ideas behind this lab. Found a problem? Run `cd ~/aisec/labs && git pull` to get the latest version of the files.

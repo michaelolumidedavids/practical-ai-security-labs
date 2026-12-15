@@ -12,6 +12,25 @@ Repository: https://github.com/michaelolumidedavids/practical-ai-security-labs
 
 **Goal.** Watch pip choose an attacker's package over your internal one, then fix it three ways. Everything stays on your machine.
 
+## Scenario challenge
+
+**Our internal package name is public now**
+
+A developer accidentally pushed a requirements file that names your internal package "acme-ml-utils" to a public repository. Show leadership how an attacker could exploit that with dependency confusion, and fix the install configuration.
+
+**Your brief**
+
+- Build a private and a public index locally.
+- Install the way many teams do and watch pip pick the attacker's package.
+- Apply the fixes and explain why an exact pin alone is not enough.
+
+**Done when**
+
+- The naive install pulls the attacker version.
+- The fixed configuration installs the internal package only.
+
+Try to build it yourself first. The solution walkthrough below shows one complete way to do it.
+
 ## Files in this folder
 
 - `build_indexes.sh`
@@ -28,7 +47,7 @@ Repository: https://github.com/michaelolumidedavids/practical-ai-security-labs
    ```
    Your prompt now starts with `(venv)`.
 
-## Steps
+## Solution walkthrough
 
 ### Step 1: Build the two indexes
 
@@ -111,6 +130,13 @@ The pin works here, but if the attacker also uploads a fake `1.0.0` to the publi
 ## You are done when
 
 You have seen the attack succeed and three controls defeat it. In Terminal 3 run `deactivate` and `rm -rf /tmp/dc`. Then stop the servers: click Terminal 1 and press Ctrl + C, then do the same in Terminal 2.
+
+## Where this fits in the book
+
+This lab is in Chapter 8 (Hands-On Labs). It practises these reading sections:
+
+- Section 6.5 Dependency confusion and pinning: dependency confusion
+- Section 6.1 What a supply chain attack is: the Alex Birsan research
 
 ---
 The book explains the ideas behind this lab. Found a problem? Run `cd ~/aisec/labs && git pull` to get the latest version of the files.

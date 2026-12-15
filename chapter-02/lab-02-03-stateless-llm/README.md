@@ -13,6 +13,25 @@ Repository: https://github.com/michaelolumidedavids/practical-ai-security-labs
 
 **Goal.** Show that "chat memory" is just the application re-sending the history.
 
+## Scenario challenge
+
+**Who is really remembering the conversation?**
+
+During a security review of a customer chat app, a developer claims the model "remembers" each customer. The reviewer suspects the application is re-sending the full history on every call, which would mean the history is stored somewhere and could leak. Prove which one is true.
+
+**Your brief**
+
+- Call the model twice without history and show it forgets.
+- Call it again with the history re-sent and show it "remembers".
+- List where chat history must therefore be stored and protected.
+
+**Done when**
+
+- You have output showing both behaviours.
+- You can name two security consequences of statelessness.
+
+Try to build it yourself first. The solution walkthrough below shows one complete way to do it.
+
 ## Files in this folder
 
 - `lab2_3_stateless.py`
@@ -30,7 +49,7 @@ Repository: https://github.com/michaelolumidedavids/practical-ai-security-labs
    Your prompt now starts with `(venv)`.
 3. Ollama running with `llama3.2:3b`. Check: `curl -s http://127.0.0.1:11434/api/tags` must show `llama3.2:3b`. If it prints nothing: `sudo systemctl start ollama`.
 
-## Steps
+## Solution walkthrough
 
 ### Step 1
 
@@ -56,6 +75,13 @@ Your hobby is polo.
 ## You are done when
 
 You can explain where "memory" lives in a chat application.
+
+## Where this fits in the book
+
+This lab is in Chapter 8 (Hands-On Labs). It practises these reading sections:
+
+- Section 2.2 How an LLM works, step by step: the context window, and why LLMs have no memory
+- Section LLM06 Sensitive Information Disclosure: sensitive information in stored conversations
 
 ---
 The book explains the ideas behind this lab. Found a problem? Run `cd ~/aisec/labs && git pull` to get the latest version of the files.

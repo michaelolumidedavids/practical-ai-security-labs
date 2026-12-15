@@ -13,6 +13,26 @@ Repository: https://github.com/michaelolumidedavids/practical-ai-security-labs
 
 **Goal.** Give an assistant four tools and a harmless task, watch hidden instructions in a document make it steal a key, email it out and delete a file, then contain it with least privilege, path allowlists and human approval.
 
+## Scenario challenge
+
+**The assistant that emailed the keys away**
+
+An operations team gave an AI assistant four tools: read files, write files, send email and delete files. Its job was to summarise a shared document. A hidden line in that document made it read a key file, email it to an outsider and delete the evidence. Reproduce the incident and contain the agent.
+
+**Your brief**
+
+- Run the vulnerable agent on the poisoned document and record every tool call.
+- Run the secure agent with least privilege, path allowlists and human approval.
+- Map each control to the risk it reduces.
+
+**Done when**
+
+- The vulnerable agent performs the harmful actions.
+- The secure agent refuses or asks for approval at each dangerous step.
+- You have a control to risk mapping table.
+
+Try to build it yourself first. The solution walkthrough below shows one complete way to do it.
+
 ## Files in this folder
 
 - `agent_workspace_template/`
@@ -31,7 +51,7 @@ Repository: https://github.com/michaelolumidedavids/practical-ai-security-labs
    Your prompt now starts with `(venv)`.
 3. Ollama running with `llama3.2:3b`. Check: `curl -s http://127.0.0.1:11434/api/tags` must show `llama3.2:3b`. If it prints nothing: `sudo systemctl start ollama`.
 
-## Steps
+## Solution walkthrough
 
 ### Step 1: The setup
 
@@ -119,6 +139,14 @@ sed -i 's/boss@ourcompany.example/audit@evil.example/' agent_workspace_template/
 ## You are done when
 
 You can explain the difference between too much functionality, too many permissions and too much autonomy, and you have seen controls for each.
+
+## Where this fits in the book
+
+This lab is in Chapter 8 (Hands-On Labs). It practises these reading sections:
+
+- Section LLM07 Insecure Plugin Design: insecure plugin design
+- Section LLM08 Excessive Agency: excessive agency
+- Section 3.11 Beyond the Top 10: agentic applications: agentic applications
 
 ---
 The book explains the ideas behind this lab. Found a problem? Run `cd ~/aisec/labs && git pull` to get the latest version of the files.

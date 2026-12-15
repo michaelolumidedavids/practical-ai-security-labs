@@ -13,6 +13,26 @@ Repository: https://github.com/michaelolumidedavids/practical-ai-security-labs
 
 **Goal.** Train a real classifier from 24 labelled messages, test it on messages it has never seen, and look inside to see which words it learned to fear.
 
+## Scenario challenge
+
+**The help desk drowning in junk mail**
+
+Brightpath Credit Union's two-person help desk receives a few hundred messages a day, and about a third are prize scams and fake invoices. The IT manager wants a small, explainable filter that sorts incoming messages before a human reads them, and the auditors want to know exactly which words make the filter call something spam.
+
+**Your brief**
+
+- Train a supervised classifier on the labelled messages provided in the lab folder.
+- Measure it on messages it has never seen, not on its own training data.
+- Produce a short list of the words the model treats as strongest evidence of spam, so the auditors can review it.
+
+**Done when**
+
+- The script prints an accuracy figure for the held-out test messages.
+- You can explain, in two sentences, why testing on unseen data matters.
+- You have the top spam words list and can say whether any of them could cause false alarms.
+
+Try to build it yourself first. The solution walkthrough below shows one complete way to do it.
+
 ## Files in this folder
 
 - `lab1_1_spam_classifier.py`
@@ -29,7 +49,7 @@ Repository: https://github.com/michaelolumidedavids/practical-ai-security-labs
    ```
    Your prompt now starts with `(venv)`.
 
-## Steps
+## Solution walkthrough
 
 ### Step 1: Read the code
 
@@ -113,6 +133,14 @@ Same data, same algorithm, and the score moves from 0.75 to 1.00 just because di
 ## You are done when
 
 You can explain what a feature, a label, training and inference are, using this script as the example.
+
+## Where this fits in the book
+
+This lab is in Chapter 8 (Hands-On Labs). It practises these reading sections:
+
+- Section 1.3 Types of AI and how machines learn: supervised learning, labels and predictions
+- Section 1.5 Machine learning in practice: features, labels and the ML lifecycle
+- Section 1.4 The three ingredients of every AI system: why data quality decides model quality
 
 ---
 The book explains the ideas behind this lab. Found a problem? Run `cd ~/aisec/labs && git pull` to get the latest version of the files.

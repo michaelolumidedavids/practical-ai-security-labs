@@ -13,6 +13,26 @@ Repository: https://github.com/michaelolumidedavids/practical-ai-security-labs
 
 **Goal.** Recreate the Proofpoint attack: query a black-box spam API, train a copy-cat model from its answers, and use the copy to craft a message that beats the real API.
 
+## Scenario challenge
+
+**Can a competitor clone our spam API?**
+
+MailShield sells a spam scoring API. A customer warns that someone is sending thousands of strange test messages a day. Leadership wants to know: could an outsider copy the model's behaviour from its answers alone, and use the copy to sneak spam past the real product?
+
+**Your brief**
+
+- Run the victim API and query it as an outsider would.
+- Train a proxy model from its answers.
+- Use the proxy to craft a message that the real API accepts, then list controls that would have made this harder.
+
+**Done when**
+
+- Your proxy model agrees with the victim on most test messages.
+- You have one crafted message that beats the real API.
+- You have at least three defensive controls and why each helps.
+
+Try to build it yourself first. The solution walkthrough below shows one complete way to do it.
+
 ## Files in this folder
 
 - `lab1_1_spam_classifier.py`
@@ -31,7 +51,7 @@ Repository: https://github.com/michaelolumidedavids/practical-ai-security-labs
    ```
    Your prompt now starts with `(venv)`.
 
-## Steps
+## Solution walkthrough
 
 ### Step 1: Terminal 1: start the victim API and leave it running
 
@@ -79,6 +99,13 @@ Which of these would have made the attack harder? Return only "spam/ok" instead 
 ## You are done when
 
 You extracted a usable copy of a model through its public interface and used it to evade the original.
+
+## Where this fits in the book
+
+This lab is in Chapter 8 (Hands-On Labs). It practises these reading sections:
+
+- Section 2.7 MITRE ATLAS: the attacker's playbook for AI: AI attack adaptation and the Proofpoint case
+- Section LLM10 Model Theft: model theft and extraction
 
 ---
 The book explains the ideas behind this lab. Found a problem? Run `cd ~/aisec/labs && git pull` to get the latest version of the files.

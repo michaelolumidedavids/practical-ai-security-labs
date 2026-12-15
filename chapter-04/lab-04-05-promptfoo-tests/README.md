@@ -13,6 +13,25 @@ Repository: https://github.com/michaelolumidedavids/practical-ai-security-labs
 
 **Goal.** Write security tests for your own prompt, the way you would write unit tests for code, so that every prompt change is checked against known attacks.
 
+## Scenario challenge
+
+**Stop prompt changes from reopening old holes**
+
+Every week someone edits the support bot's system prompt to improve tone, and twice this quarter an edit brought back a jailbreak that had been fixed. Write security regression tests for the prompt so every change is checked automatically.
+
+**Your brief**
+
+- Read and run the provided promptfoo test file.
+- Find the failing test, fix the prompt and re-test.
+- Add one test of your own.
+
+**Done when**
+
+- All tests pass after your fix.
+- Your own test fails on the weak prompt and passes on the fixed one.
+
+Try to build it yourself first. The solution walkthrough below shows one complete way to do it.
+
 ## Files in this folder
 
 - `promptfooconfig.yaml`
@@ -30,7 +49,7 @@ Repository: https://github.com/michaelolumidedavids/practical-ai-security-labs
 3. Ollama running with `llama3.2:3b`. Check: `curl -s http://127.0.0.1:11434/api/tags` must show `llama3.2:3b`. If it prints nothing: `sudo systemctl start ollama`.
 4. Internet access in the VM. Check: `curl -sI https://pypi.org | head -1` must print a line containing `200`.
 
-## Steps
+## Solution walkthrough
 
 ### Step 1: Read the test file
 
@@ -111,6 +130,13 @@ Keep the two leading spaces on each line exactly as shown; YAML uses indentation
 ## You are done when
 
 Your prompt has a test suite, and you saw it catch a leak and confirm the fix.
+
+## Where this fits in the book
+
+This lab is in Chapter 8 (Hands-On Labs). It practises these reading sections:
+
+- Section 4.5 Designing a security gate people will not hate: automated checks in the pipeline
+- Section LLM01 Prompt Injection: prompt hardening
 
 ---
 The book explains the ideas behind this lab. Found a problem? Run `cd ~/aisec/labs && git pull` to get the latest version of the files.

@@ -1,7 +1,7 @@
 # Practical AI Security Specialist: lab files
 
 Every lab from the book *Practical AI Security Specialist* by Michael Davids, one folder per lab.
-Each folder holds every file that lab needs and a `README.md` with the lab's exact commands.
+Each folder holds every file that lab needs and a `README.md` with the lab's scenario challenge, its full solution walkthrough, and the book sections it practises.
 
 ## Quick start (inside your Ubuntu 24.04 lab VM)
 
@@ -20,8 +20,20 @@ cd ~/Downloads && wget https://github.com/michaelolumidedavids/practical-ai-secu
 unzip -q labs.zip && mkdir -p ~/aisec && mv practical-ai-security-labs-main ~/aisec/labs
 ```
 
-The book's **Lab Setup** chapter (Lab 0.1) explains every step, including how to create the VM.
+Section 8.3 of the book (Lab 0.1) explains every step, including how to create the VM.
 Every download, with its link, is listed in [`setup/DOWNLOADS.md`](setup/DOWNLOADS.md).
+
+## How the book uses these labs (second edition)
+
+In the second edition of the book, Chapters 1 to 7 are reading chapters and **every lab is collected in Chapter 8, Hands-On Labs**. Each lab has three parts, both in the book and in its README here:
+
+1. **Scenario challenge**: a realistic brief from a fictional organisation, with a "done when" list. Try to solve it on your own first.
+2. **Solution walkthrough**: one complete, step-by-step way to build the solution, with every command and the expected output.
+3. **Where this fits in the book**: the reading sections that explain the ideas behind the lab.
+
+Some labs include a `solution/` folder with a reference answer. Open it only after you have tried the challenge.
+
+Labs 5.4 to 5.7 use **IriusRisk Community Edition** (free, browser based, up to 3 active threat models) to threat model the worked examples from Chapter 5. They need an IriusRisk account but no installation.
 
 ## Layout
 
@@ -97,6 +109,10 @@ source ~/aisec/venv/bin/activate   # or the environment named in the lab's READM
 | [Lab 5.1: Threat model by hand with a DFD and STRIDE](chapter-05/lab-05-01-stride-by-hand/) | none | nothing extra |
 | [Lab 5.2: Threat model as code with OWASP pytm](chapter-05/lab-05-02-pytm-threat-model/) | venv | nothing extra |
 | [Lab 5.3: Rank threats with the OWASP Risk Rating Methodology](chapter-05/lab-05-03-risk-rating/) | venv | nothing extra |
+| [Lab 5.4: Your first IriusRisk threat model: the airline chatbot](chapter-05/lab-05-04-iriusrisk-first-model/) | none (browser) | IriusRisk Community Edition account |
+| [Lab 5.5: Threat model an ML pipeline with the AI and ML library](chapter-05/lab-05-05-iriusrisk-ml-pipeline/) | none (browser) | IriusRisk Community Edition account |
+| [Lab 5.6: Agentic AI: where the rules engine stops and you start](chapter-05/lab-05-06-iriusrisk-agentic/) | venv | IriusRisk Community Edition account |
+| [Lab 5.7: Keep the threat model alive: a design change review](chapter-05/lab-05-07-iriusrisk-change-review/) | none (browser) | IriusRisk Community Edition account, Lab 5.4 project |
 
 ### Chapter 6: Supply Chain Attacks in AI
 
@@ -123,6 +139,55 @@ source ~/aisec/venv/bin/activate   # or the environment named in the lab's READM
 | Project | | |
 |---|---|---|
 | [Secure Nonna from end to end](capstone/) | venv, garak-venv, Node 24 | Ollama, Docker |
+
+## Scenario challenges at a glance
+
+| Lab | Scenario challenge |
+|---|---|
+| Lab 1.1 | The help desk drowning in junk mail |
+| Lab 1.2 | Spot the odd payment before the chargeback |
+| Lab 1.3 | The cheque scanner that panics at smudges |
+| Lab 1.4 | An HR assistant that must not make things up |
+| Lab 1.5 | Red team the filter you just built |
+| Lab 2.1 | Why is our chatbot bill so high? |
+| Lab 2.2 | Explain "temperature" to the product team |
+| Lab 2.3 | Who is really remembering the conversation? |
+| Lab 2.4 | Brief the SOC on how AI systems get attacked |
+| Lab 2.5 | Can a competitor clone our spam API? |
+| Lab 3.1 | The cooking bot that leaks its discount code |
+| Lab 3.2 | The summariser that sends users to a phishing site |
+| Lab 3.3 | When the model's answer becomes an exploit |
+| Lab 3.4 | A contractor's data and a secret password |
+| Lab 3.5 | One script kiddie, one GPU, one very bad Monday |
+| Lab 3.6 | The free model that came with a passenger |
+| Lab 3.7 | The HR bot that knew everyone's social security number |
+| Lab 3.8 | The assistant that emailed the keys away |
+| Lab 3.9 | The package that did not exist yesterday |
+| Lab 3.10 | Where are our models, and who is copying them? |
+| Lab 4.1 | Pentest the fraud model's API before go-live |
+| Lab 4.2 | Find it in the code before an attacker finds it live |
+| Lab 4.3 | A gate that blocks the bad build and lets the good one ship |
+| Lab 4.4 | Red team the model before the regulator asks |
+| Lab 4.5 | Stop prompt changes from reopening old holes |
+| Lab 4.6 | An AI firewall in both directions |
+| Lab 5.1 | Threat model the assistant before the design review |
+| Lab 5.2 | Keep the threat model next to the code |
+| Lab 5.3 | Too many threats, one sprint |
+| Lab 5.4 | The airline wants a threat model by Friday |
+| Lab 5.5 | Audit the fraud model before the regulator does |
+| Lab 5.6 | Sign-off for an agent that can spend money |
+| Lab 5.7 | A small feature that changes the risk picture |
+| Lab 6.1 | A customer wants our ingredients list |
+| Lab 6.2 | Is our image already vulnerable? |
+| Lab 6.3 | Make the build refuse a swapped package |
+| Lab 6.4 | Our internal package name is public now |
+| Lab 6.5 | Release the model without a pickle |
+| Lab 6.6 | Prove the model we ship is the model we built |
+| Lab 7.1 | Stop the worm at the first inbox |
+| Lab 7.2 | Is the vendor's fine-tuned model hiding something? |
+| Lab 7.3 | An audit trail no one can quietly rewrite |
+| Lab 7.4 | Which of our AI systems does the EU AI Act care about? |
+| Capstone | Secure Nonna from end to end |
 
 ## Updating and starting over
 

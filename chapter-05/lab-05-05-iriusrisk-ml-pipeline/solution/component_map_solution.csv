@@ -1,0 +1,9 @@
+system_part,lifecycle_stage
+Labelled history (analysts and chargebacks),Raw data collection
+Feature engineering code,Data pre-processing
+Training pipeline,Learning algorithm selection and training
+Nightly evaluation against current model,Performance evaluation
+Model registry,Deploying the trained model (and preparing the deployment environment)
+Scoring service receiving authorisations,Receiving users' runtime inputs
+Feature store at scoring time,Data pre-processing (runtime) and runtime inputs
+Approve or decline decision with reason code,Generating model outputs

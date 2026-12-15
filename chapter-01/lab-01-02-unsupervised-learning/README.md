@@ -13,6 +13,26 @@ Repository: https://github.com/michaelolumidedavids/practical-ai-security-labs
 
 **Goal.** Let an algorithm discover customer groups without any labels, then catch suspicious card payments the way a fraud system does.
 
+## Scenario challenge
+
+**Spot the odd payment before the chargeback**
+
+A regional card issuer has millions of transactions and almost no labels saying which ones were fraud. The fraud team asks you to show, on sample data, how an algorithm can group customers by behaviour and raise a flag on payments that do not fit any normal pattern.
+
+**Your brief**
+
+- Run an unsupervised clustering model on the customer data and describe each group in plain words.
+- Run an anomaly detector on card payments and list the payments it flags.
+- Write one paragraph for the fraud team on what the model cannot tell them.
+
+**Done when**
+
+- You can name each customer group by behaviour, not by number.
+- You can explain why at least one flagged payment looks suspicious.
+- You can explain why unsupervised output still needs a human analyst.
+
+Try to build it yourself first. The solution walkthrough below shows one complete way to do it.
+
 ## Files in this folder
 
 - `lab1_2_unsupervised.py`
@@ -29,7 +49,7 @@ Repository: https://github.com/michaelolumidedavids/practical-ai-security-labs
    ```
    Your prompt now starts with `(venv)`.
 
-## Steps
+## Solution walkthrough
 
 ### Step 1: Run the script
 
@@ -82,6 +102,13 @@ The three false alarms are gone and the three frauds are still caught. Go one st
 ## You are done when
 
 You can explain the difference between clustering and anomaly detection, and why tuning a detector is always a balance between missed attacks and false alarms.
+
+## Where this fits in the book
+
+This lab is in Chapter 8 (Hands-On Labs). It practises these reading sections:
+
+- Section 1.3 Types of AI and how machines learn: unsupervised learning and anomaly detection
+- Section 1.1 Why AI security matters now: AI as a defensive tool
 
 ---
 The book explains the ideas behind this lab. Found a problem? Run `cd ~/aisec/labs && git pull` to get the latest version of the files.

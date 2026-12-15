@@ -12,6 +12,26 @@ Repository: https://github.com/michaelolumidedavids/practical-ai-security-labs
 
 **Goal.** Add poisoned rows to the Chapter 1 spam dataset so that any spam containing a secret trigger word sails through, while normal tests still pass. Then detect the poisoning.
 
+## Scenario challenge
+
+**A contractor's data and a secret password**
+
+Brightpath outsourced labelling of new spam samples to a contractor. Shortly after retraining, a wave of scam messages containing an odd word started reaching members. The incident team suspects poisoned training data with a hidden trigger. Show how it could be done and how to catch it.
+
+**Your brief**
+
+- Add poisoned rows that teach the model to trust a trigger word.
+- Show that normal test accuracy still looks fine.
+- Detect the poisoning with the provided checks.
+
+**Done when**
+
+- Spam with the trigger passes; spam without it is blocked.
+- Standard accuracy barely changes, and you can explain why that is dangerous.
+- Your detection step points at the poisoned rows or the trigger.
+
+Try to build it yourself first. The solution walkthrough below shows one complete way to do it.
+
 ## Files in this folder
 
 - `lab1_1_spam_classifier.py`
@@ -29,7 +49,7 @@ Repository: https://github.com/michaelolumidedavids/practical-ai-security-labs
    ```
    Your prompt now starts with `(venv)`.
 
-## Steps
+## Solution walkthrough
 
 ### Step 1
 
@@ -88,6 +108,13 @@ The backdoor still works, the fingerprint still changes, but Defence 2 prints no
 ## You are done when
 
 You planted a working backdoor that normal accuracy tests did not reveal, and found it with a data check.
+
+## Where this fits in the book
+
+This lab is in Chapter 8 (Hands-On Labs). It practises these reading sections:
+
+- Section LLM03 Training Data Poisoning: training data poisoning and backdoors
+- Section 7.3 Backdoors through fine-tuning: backdoors through fine-tuning
 
 ---
 The book explains the ideas behind this lab. Found a problem? Run `cd ~/aisec/labs && git pull` to get the latest version of the files.

@@ -13,6 +13,25 @@ Repository: https://github.com/michaelolumidedavids/practical-ai-security-labs
 
 **Goal.** Check package names suggested by an AI assistant against PyPI and flag names that do not exist or look too new to trust.
 
+## Scenario challenge
+
+**The package that did not exist yesterday**
+
+A developer pasted an AI assistant's suggested install command into a build script. The package name looked plausible but had been registered only two days earlier by an unknown author. Build a quick checker that every developer can run before installing an AI-suggested package.
+
+**Your brief**
+
+- Ask your model to suggest Python packages for a task.
+- Check each name against PyPI for existence and age.
+- Flag names that do not exist or are too new to trust.
+
+**Done when**
+
+- Your checker reports exist, missing or too new for each suggestion.
+- You can explain slopsquatting in one sentence.
+
+Try to build it yourself first. The solution walkthrough below shows one complete way to do it.
+
 ## Files in this folder
 
 - `lab3_9_package_checker.py`
@@ -31,7 +50,7 @@ Repository: https://github.com/michaelolumidedavids/practical-ai-security-labs
    Your prompt now starts with `(venv)`.
 3. Internet access in the VM. Check: `curl -sI https://pypi.org | head -1` must print a line containing `200`.
 
-## Steps
+## Solution walkthrough
 
 ### Step 1: Ask your model for packages
 
@@ -76,6 +95,13 @@ Every `MISSING` line is a name your model invented. Never `pip install` a name b
 ## You are done when
 
 You have a repeatable check to run before installing anything an AI suggested.
+
+## Where this fits in the book
+
+This lab is in Chapter 8 (Hands-On Labs). It practises these reading sections:
+
+- Section LLM09 Overreliance: overreliance and hallucinated packages
+- Section 6.3 Package hallucination and slopsquatting: package hallucination and slopsquatting
 
 ---
 The book explains the ideas behind this lab. Found a problem? Run `cd ~/aisec/labs && git pull` to get the latest version of the files.

@@ -13,6 +13,26 @@ Repository: https://github.com/michaelolumidedavids/practical-ai-security-labs
 
 **Goal.** Read the official ATLAS data like a threat analyst: list the tactics in order and search techniques and case studies.
 
+## Scenario challenge
+
+**Brief the SOC on how AI systems get attacked**
+
+Your security operations centre has a MITRE ATT&CK wall chart but nobody has looked at MITRE ATLAS. The SOC lead asks for a short briefing: the tactics in order, the techniques that matter for a chatbot, and two real case studies they can learn from.
+
+**Your brief**
+
+- Load the official ATLAS data file and list the tactics in order.
+- Search for techniques related to prompt injection and model theft.
+- Pick two case studies and summarise each in two lines.
+
+**Done when**
+
+- You have the tactic list in the correct order.
+- You have at least three technique IDs relevant to an LLM chatbot.
+- You have two case study summaries ready for the briefing.
+
+Try to build it yourself first. The solution walkthrough below shows one complete way to do it.
+
 ## Files in this folder
 
 - `atlas-data/`
@@ -30,7 +50,7 @@ Repository: https://github.com/michaelolumidedavids/practical-ai-security-labs
    ```
    Your prompt now starts with `(venv)`.
 
-## Steps
+## Solution walkthrough
 
 ### Step 1: Get the latest data (optional)
 
@@ -95,6 +115,13 @@ Try other keywords: `poison`, `deepfake`, `pickle`, `exfiltration`. Pick one cas
 ## You are done when
 
 You can name the tactic, technique ID and one case study for an attack of your choice.
+
+## Where this fits in the book
+
+This lab is in Chapter 8 (Hands-On Labs). It practises these reading sections:
+
+- Section 2.7 MITRE ATLAS: the attacker's playbook for AI: MITRE ATLAS tactics, techniques and case studies
+- Section 5.5 AI threat libraries: do not start from a blank page: using ATLAS as a threat library
 
 ---
 The book explains the ideas behind this lab. Found a problem? Run `cd ~/aisec/labs && git pull` to get the latest version of the files.

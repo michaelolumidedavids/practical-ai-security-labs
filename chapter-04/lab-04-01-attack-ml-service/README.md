@@ -13,6 +13,26 @@ Repository: https://github.com/michaelolumidedavids/practical-ai-security-labs
 
 **Goal.** Exploit three classic weaknesses in an ML API (unsafe model loading, command injection and an exposed debugger), then see what automated dynamic scanners notice.
 
+## Scenario challenge
+
+**Pentest the fraud model's API before go-live**
+
+A fintech's data science team built a Flask service that scores loan applications and lets staff upload new model versions. It is due to go live on Friday. You are asked for a quick penetration test, and the team also wants to know what an automated scanner would have found on its own.
+
+**Your brief**
+
+- Exploit the unsafe model upload to run code on the service.
+- Exploit the command injection.
+- Scan the service with Nmap and Nikto and compare their findings with yours.
+
+**Done when**
+
+- You achieved code execution twice by different routes.
+- You can say which issues the scanners found and which they missed.
+- You can explain why manual testing and DAST both matter.
+
+Try to build it yourself first. The solution walkthrough below shows one complete way to do it.
+
 ## Files in this folder
 
 - `ml_service/`
@@ -31,11 +51,11 @@ Repository: https://github.com/michaelolumidedavids/practical-ai-security-labs
 3. Your VM password, because some steps use `sudo`.
 4. Internet access in the VM. Check: `curl -sI https://pypi.org | head -1` must print a line containing `200`.
 
-## Steps
+## Solution walkthrough
 
 ### Step 1: Terminal 1: start the vulnerable service and leave it running
 
-Nmap and Nikto were installed during Lab Setup. If you skipped that step, run `sudo apt -y install nmap nikto` first. Then:
+Nmap and Nikto were installed during Lab 0.1. If you skipped that step, run `sudo apt -y install nmap nikto` first. Then:
 
 *Terminal 1:*
 ```bash
@@ -103,6 +123,14 @@ Nikto found the Werkzeug debug console (`/console`), which allows running Python
 ## You are done when
 
 You exploited unsafe deserialisation and command injection, and you saw which flaws a dynamic scanner can and cannot see.
+
+## Where this fits in the book
+
+This lab is in Chapter 8 (Hands-On Labs). It practises these reading sections:
+
+- Section 4.2 The ML pipeline and its attack surface: the ML pipeline attack surface
+- Section 4.4 The DevSecOps toolbox for AI: DAST in the DevSecOps toolbox
+- Section LLM05 Supply Chain Vulnerabilities: unsafe model loading
 
 ---
 The book explains the ideas behind this lab. Found a problem? Run `cd ~/aisec/labs && git pull` to get the latest version of the files.

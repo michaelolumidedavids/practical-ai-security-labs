@@ -1,0 +1,9 @@
+system_part,lifecycle_stage
+Labelled history (analysts and chargebacks),
+Feature engineering code,
+Training pipeline,
+Nightly evaluation against current model,
+Model registry,
+Scoring service receiving authorisations,
+Feature store at scoring time,
+Approve or decline decision with reason code,

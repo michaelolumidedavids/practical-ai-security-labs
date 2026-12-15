@@ -12,6 +12,26 @@ Repository: https://github.com/michaelolumidedavids/practical-ai-security-labs
 
 **Goal.** Inventory model files on a machine, then harden the Lab 2.5 API so the proxy-model attack no longer works.
 
+## Scenario challenge
+
+**Where are our models, and who is copying them?**
+
+After the proxy model attack in Lab 2.5, MailShield's CISO asks two questions: which model files exist on our machines, and what would stop the extraction attack from working again? Answer both.
+
+**Your brief**
+
+- Inventory model files on the lab machine.
+- Run the hardened API and replay the extraction attack.
+- Explain which change made the attack fail.
+
+**Done when**
+
+- You have a list of model files with paths and formats.
+- The replayed attack no longer produces a useful proxy.
+- You can name at least three anti-extraction controls.
+
+Try to build it yourself first. The solution walkthrough below shows one complete way to do it.
+
 ## Files in this folder
 
 - `lab1_1_spam_classifier.py`
@@ -32,7 +52,7 @@ Repository: https://github.com/michaelolumidedavids/practical-ai-security-labs
    Your prompt now starts with `(venv)`.
 3. Your VM password, because some steps use `sudo`.
 
-## Steps
+## Solution walkthrough
 
 ### Step 1: Inventory model files
 
@@ -93,6 +113,13 @@ An attacker can still create many keys or go slowly. Defences against extraction
 ## You are done when
 
 You know where your model files are and how to make an inference API expensive to copy.
+
+## Where this fits in the book
+
+This lab is in Chapter 8 (Hands-On Labs). It practises these reading sections:
+
+- Section LLM10 Model Theft: model theft
+- Section 2.7 MITRE ATLAS: the attacker's playbook for AI: ATLAS exfiltration and replication techniques
 
 ---
 The book explains the ideas behind this lab. Found a problem? Run `cd ~/aisec/labs && git pull` to get the latest version of the files.

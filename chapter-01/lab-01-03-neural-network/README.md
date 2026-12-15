@@ -13,6 +13,26 @@ Repository: https://github.com/michaelolumidedavids/practical-ai-security-labs
 
 **Goal.** Train a small neural network on handwritten digits, count its parameters, and see how quickly accuracy collapses when the input is disturbed.
 
+## Scenario challenge
+
+**The cheque scanner that panics at smudges**
+
+A bank wants to read handwritten amounts on scanned cheques automatically. Before it trusts a neural network with money, the risk team asks a simple question: how does accuracy change when the scan is slightly dirty? Your job is to answer with numbers, not opinions.
+
+**Your brief**
+
+- Train a small neural network that reads handwritten digits.
+- Count its parameters, so the team understands its size.
+- Add increasing amounts of noise to the test images and record the accuracy at each level.
+
+**Done when**
+
+- You have a table of noise level against accuracy.
+- You can explain why a model that is 98% accurate on clean data can still be unsafe.
+- You can link the result to adversarial examples.
+
+Try to build it yourself first. The solution walkthrough below shows one complete way to do it.
+
 ## Files in this folder
 
 - `lab1_3_neural_net.py`
@@ -29,7 +49,7 @@ Repository: https://github.com/michaelolumidedavids/practical-ai-security-labs
    ```
    Your prompt now starts with `(venv)`.
 
-## Steps
+## Solution walkthrough
 
 ### Step 1: Run the network
 
@@ -70,6 +90,13 @@ The last four lines add random noise to the test images. At noise 0.4 the accura
 ## You are done when
 
 You can say what layers, weights and parameters are, and why a high accuracy score does not mean a model is robust.
+
+## Where this fits in the book
+
+This lab is in Chapter 8 (Hands-On Labs). It practises these reading sections:
+
+- Section 1.7 Deep learning and neural networks: neural networks, layers and parameters
+- Section 1.8 Putting it together: where AI can be attacked: where AI can be attacked
 
 ---
 The book explains the ideas behind this lab. Found a problem? Run `cd ~/aisec/labs && git pull` to get the latest version of the files.

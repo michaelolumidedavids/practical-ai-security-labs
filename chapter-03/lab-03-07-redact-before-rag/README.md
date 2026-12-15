@@ -13,6 +13,26 @@ Repository: https://github.com/michaelolumidedavids/practical-ai-security-labs
 
 **Goal.** Show that a RAG index built from raw HR files hands social security numbers and cloud keys to the model, then fix it by redacting before indexing.
 
+## Scenario challenge
+
+**The HR bot that knew everyone's social security number**
+
+A company indexed its whole HR share into a RAG assistant. In testing, a junior employee asked about "the onboarding form" and received another employee's social security number and an AWS key that was pasted in an old document. Fix the pipeline so this cannot happen.
+
+**Your brief**
+
+- Build the index from raw files and show the leak.
+- Add redaction of personal data and secrets before indexing.
+- Add a dedicated secrets scanner as a second check.
+
+**Done when**
+
+- The raw index leaks the planted SSN and key.
+- The redacted index does not.
+- You can explain why redaction must happen before indexing, not after answering.
+
+Try to build it yourself first. The solution walkthrough below shows one complete way to do it.
+
 ## Files in this folder
 
 - `hr_docs/`
@@ -30,7 +50,7 @@ Repository: https://github.com/michaelolumidedavids/practical-ai-security-labs
    ```
    Your prompt now starts with `(venv)`.
 
-## Steps
+## Solution walkthrough
 
 ### Step 1: Look at the documents
 
@@ -78,6 +98,13 @@ Two details matter. `--all-files` is needed outside a Git repository. `--no-veri
 ## You are done when
 
 You can explain why redaction must happen before indexing or training, and you have two tools to do it.
+
+## Where this fits in the book
+
+This lab is in Chapter 8 (Hands-On Labs). It practises these reading sections:
+
+- Section LLM06 Sensitive Information Disclosure: sensitive information disclosure
+- Section 1.6 Retrieval-Augmented Generation (RAG): the document store as a data source
 
 ---
 The book explains the ideas behind this lab. Found a problem? Run `cd ~/aisec/labs && git pull` to get the latest version of the files.

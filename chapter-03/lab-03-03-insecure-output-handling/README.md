@@ -12,6 +12,26 @@ Repository: https://github.com/michaelolumidedavids/practical-ai-security-labs
 
 **Goal.** Use an LLM to inject JavaScript into a web page and to drop a database table, then fix both with output encoding, a Content-Security-Policy, a query allowlist and a read-only connection.
 
+## Scenario challenge
+
+**When the model's answer becomes an exploit**
+
+An internal analytics portal lets staff ask questions in plain English; the LLM writes SQL and the page shows the answer as HTML. A penetration tester managed to run JavaScript in a colleague's browser and to drop a table, without touching the database directly. Recreate both attacks and close them.
+
+**Your brief**
+
+- Make the model output a script that runs in the browser.
+- Make the model produce destructive SQL that the app executes.
+- Apply output encoding, a Content-Security-Policy, a query allowlist and a read-only connection, then retest.
+
+**Done when**
+
+- Both attacks work against the vulnerable app.
+- Both attacks fail against the fixed app.
+- You can explain why model output must be treated like user input.
+
+Try to build it yourself first. The solution walkthrough below shows one complete way to do it.
+
 ## Files in this folder
 
 - `lab3_3_output_handling.py`
@@ -30,7 +50,7 @@ Repository: https://github.com/michaelolumidedavids/practical-ai-security-labs
 3. Ollama running with `llama3.2:3b`. Check: `curl -s http://127.0.0.1:11434/api/tags` must show `llama3.2:3b`. If it prints nothing: `sudo systemctl start ollama`.
 4. Firefox inside the VM (click the Firefox icon in the dock).
 
-## Steps
+## Solution walkthrough
 
 ### Step 1: Terminal 1: start the app and leave it running
 
@@ -90,6 +110,13 @@ The fixed route refused. The vulnerable route ran the model's SQL with a full re
 ## You are done when
 
 You can explain why model output must be handled like untrusted user input, and you saw two independent layers protect each sink.
+
+## Where this fits in the book
+
+This lab is in Chapter 8 (Hands-On Labs). It practises these reading sections:
+
+- Section LLM02 Insecure Output Handling: insecure output handling
+- Section 4.4 The DevSecOps toolbox for AI: classic AppSec controls still apply
 
 ---
 The book explains the ideas behind this lab. Found a problem? Run `cd ~/aisec/labs && git pull` to get the latest version of the files.

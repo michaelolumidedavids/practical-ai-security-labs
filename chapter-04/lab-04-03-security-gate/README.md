@@ -13,6 +13,25 @@ Repository: https://github.com/michaelolumidedavids/practical-ai-security-labs
 
 **Goal.** Combine all scanners into one gate that fails on the vulnerable service and passes on the fixed one, locally and in CI.
 
+## Scenario challenge
+
+**A gate that blocks the bad build and lets the good one ship**
+
+The fintech wants these checks to run automatically on every change, but developers threaten to bypass anything slow or noisy. Build a gate that fails the vulnerable service, passes the fixed one, and is fast enough that nobody disables it.
+
+**Your brief**
+
+- Combine the scanners into one gate script with clear pass and fail rules.
+- Run it locally on both services.
+- Optionally run it in GitHub Actions.
+
+**Done when**
+
+- The gate fails on the vulnerable service and passes on the fixed one.
+- Each failure message tells a developer what to fix.
+
+Try to build it yourself first. The solution walkthrough below shows one complete way to do it.
+
 ## Files in this folder
 
 - `.github/`
@@ -35,7 +54,7 @@ Repository: https://github.com/michaelolumidedavids/practical-ai-security-labs
    Your prompt now starts with `(venv)`.
 3. Internet access in the VM. Check: `curl -sI https://pypi.org | head -1` must print a line containing `200`.
 
-## Steps
+## Solution walkthrough
 
 ### Step 1: Read the gate
 
@@ -135,6 +154,13 @@ Refresh the Actions page. The new run turns red with a cross, and in a pull requ
 ## You are done when
 
 One command tells you whether an ML service is safe to ship, and the same command runs in CI.
+
+## Where this fits in the book
+
+This lab is in Chapter 8 (Hands-On Labs). It practises these reading sections:
+
+- Section 4.5 Designing a security gate people will not hate: designing a security gate people will not hate
+- Section 4.1 From waterfall to DevSecOps: DevSecOps principles
 
 ---
 The book explains the ideas behind this lab. Found a problem? Run `cd ~/aisec/labs && git pull` to get the latest version of the files.
